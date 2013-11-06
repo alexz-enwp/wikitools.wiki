@@ -1,0 +1,4 @@
+Thank you for your interest in wikitools. wikitools is a framework for MediaWiki bots written in Python. It is available as a python package containing general tools for working with wikis, pages, and users on the wiki and retrieving data from the MediaWiki API. It is designed for use on sites running MediaWiki 1.14 and higher.
+
+Documentation will be hosted on this wiki. As you can see, it's rather incomplete. If you use wikitools, please feel free to contribute documentation, examples, and tips on this wiki. 
+
