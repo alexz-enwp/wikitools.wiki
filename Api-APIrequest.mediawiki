@@ -27,8 +27,8 @@ If you want the full result set, set it to True. If you only want the amount of 
 * <code>__getRaw</code> - Gets the raw JSON text from the server, handles HTTP errors
 * <code>__parseJSON</code> - Transforms the JSON object into a Python object, handles maxlag errors.
 
-=Member variables=
-==Public==
+==Member variables==
+===Public===
 * <code>sleep</code> - Controls how long to sleep before trying a request again after an HTTP error. Automatically incremented by __getRaw. This should not be changed and it may be made private in a future release.
 * <code>data</code> - A shallow copy of (not a reference to) the <var>data</var> parameter passed during construction. This can be read, but should not be changed; use <code>changeParam</code> instead.
 * <code>iswrite</code> - The value of the <code>write</code> parameter passed during construction. Can be changed, though there isn't much reason to do so.
@@ -42,7 +42,7 @@ If you want the full result set, set it to True. If you only want the amount of 
 <code>apireq.request = urllib2.Request(apireq.wiki.apibase, apireq.encodeddata, apireq.headers)</code>
 where apireq is the APIRequest to be modified
 
-==Private==
+===Private===
 * <code>_continues</code> - Used in __longQuery, otherwise unset.
 * <code>_generator</code> - Used in __longQuery, otherwise unset.
 
