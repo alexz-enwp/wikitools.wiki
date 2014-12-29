@@ -71,7 +71,7 @@ Get some information about a wiki:
 ```python
 import pprint # Used for formatting the output for viewing, not necessary for most code
 from wikitools import wiki, api
-site = wiki.Wiki("http://www.mediawiki.org/w/api.php")
+site = wiki.Wiki("https://www.mediawiki.org/w/api.php")
 params = {'action':'query',
     'meta':'siteinfo',
     'siprop':'general'
