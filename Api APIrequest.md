@@ -5,18 +5,14 @@ APIRequest has 4 constructor parameters, 2 of which are required:
 * `wiki` - A Wiki object corresponding to the site to communicate with **(required)**
 * `data` - A Python dictionary of key:value options for the API query **(required)**
 * `write` - Specifies whether the request is making a change on the wiki or not, HTTP error handling is different for write queries. For errors on non-write queries, wikitools will print the error info, wait, then try again (the number of retries is set by Wiki.maxwaittime). For write queries, to avoid potentially writing the same data multiple times, it will not retry and will raise the exception (probably a http.client.HTTPException) The default value is `False`.
-* `multipart` - Do the HTTP request as "multipart/form-data" rather than "application/x-www-form-urlencoded." This is needed only for file uploads and requires the [poster](http://pypi.python.org/pypi/poster) package to be installed. An APIError will be raised if this is set to true without poster. The default value is `False`.
 
 ## Methods
-### setMultipart
-`setMultipart(multipart=True)`
 
-Switch a request's encoding between "multipart/form-data" used for uploading and "application/x-www-form-urlencoded" used for everything else. This requires the poster package and will raise an APIError if multipart is true and poster isn't available. Set `multipart` to True to use multipart encoding, set to False to use urlencoding. 
 
 ### changeParam
 `changeParam(param, value)`
 
-Change the `value` of a parameter, `param` (or add a new parameter) in the request parameters. This *must* be used rather than changing the value of the `data` member variable as this function also updates the encoded parameters for the HTTP request and the Content-Length header. It will raise an APIError if you try to change the "format" parameter (which must always be "json" and is set automatically). 
+Change the `value` of a parameter, `param` (or add a new parameter) in the request parameters. It will raise an APIError if you try to change the "format" parameter (which must always be "json" and is set automatically). 
 
 ### query
 `query(querycontinue=True)`
@@ -57,17 +53,12 @@ for result in request.queryGen():
 ## Member variables
 ### Public
 * `sleep` - Controls how long to sleep before trying a request again after an HTTP error. Automatically incremented by __getRaw. This should not be changed and it may be made private in a future release.
-* `data` - A shallow copy of (not a reference to) the `data` parameter passed during construction. This can be read, but should not be changed; use `changeParam` instead.
+* `data` - A shallow copy of (not a reference to) the `data` parameter passed during construction. This can be read and changed using `changeParam`.
 * `iswrite` - The value of the `write` parameter passed during construction. Can be changed, though there isn't much reason to do so.
-* `multipart` - The value of the `multipart` parameter passed during construction.  This can be read, but should not be changed; use `setMultipart` instead.
-* `encodeddata` - The value of the `data` variable encoded for the HTTP request. This should not be changed and it may be made private in a future release.
 * `headers` - The HTTP headers for the HTTP request. This can be changed if you really know what you're doing.
 * `wiki` - The value of the `wiki` parameter passed during construction. This cannot be changed and it may be made private in a future release.
-* `response` - Contains an [http.client.HTTPMessage](https://docs.python.org/3/library/http.client.html#httpmessage-objects) with headers and other information after `query` is called. Set to False before the request is made.
-* `opener` - Contains a [urllib.request.OpenerDirector](https://docs.python.org/3.4/library/urllib.request.html#openerdirector-objects). This should not be modified and may be made private in a future release.
-* `request` - Contains a [urllib.request.Request](https://docs.python.org/3.4/library/urllib.request.html#request-objects) object. This should not be changed unless modifying an HTTP header, in which case the following code should be used:
-`apireq.request = urllib2.Request(apireq.wiki.apibase, apireq.encodeddata, apireq.headers)`
-where apireq is the APIRequest to be modified
+* `response` - Contains a [requests.models.Response object](http://docs.python-requests.org/en/latest/user/advanced/#request-and-response-objects) with headers and other information after `query` is called. Set to None before the request is made.
+* `authman` - None, or a [requests.auth.HTTPDigestAuth](http://docs.python-requests.org/en/latest/user/authentication/#digest-authentication) if using HTTP Auth
 
 ### Private
 * `_continues` - Used in __longQuery, otherwise unset.
