@@ -1,7 +1,7 @@
 The APIRequest object is used to handle communication with the wiki. All functions that interact with the wiki use one or more APIRequests. Each object is designed to handle one API query. All HTTP requests are done via POST.
 
 ## Constructor
-APIRequest has 4 constructor parameters, 2 of which are required:
+APIRequest has 3 constructor parameters, 2 of which are required:
 * `wiki` - A Wiki object corresponding to the site to communicate with **(required)**
 * `data` - A Python dictionary of key:value options for the API query **(required)**
 * `write` - Specifies whether the request is making a change on the wiki or not, HTTP error handling is different for write queries. For errors on non-write queries, wikitools will print the error info, wait, then try again (the number of retries is set by Wiki.maxwaittime). For write queries, to avoid potentially writing the same data multiple times, it will not retry and will raise the exception (probably a http.client.HTTPException) The default value is `False`.
