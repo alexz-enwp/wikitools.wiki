@@ -2,7 +2,7 @@ The APIRequest object is used to handle communication with the wiki. All functio
 
 ## Constructor
 APIRequest has 3 constructor parameters, 2 of which are required:
-* `wiki` - A Wiki object corresponding to the site to communicate with **(required)**
+* `site` - A Wiki object corresponding to the site to communicate with **(required)**
 * `data` - A Python dictionary of key:value options for the API query **(required)**
 * `write` - Specifies whether the request is making a change on the wiki or not, HTTP error handling is different for write queries. For errors on non-write queries, wikitools will print the error info, wait, then try again (the number of retries is set by Wiki.maxwaittime). For write queries, to avoid potentially writing the same data multiple times, it will not retry and will raise the exception (probably a http.client.HTTPException) The default value is `False`.
 
@@ -56,7 +56,7 @@ for result in request.queryGen():
 * `data` - A shallow copy of (not a reference to) the `data` parameter passed during construction. This can be read and changed using `changeParam`.
 * `iswrite` - The value of the `write` parameter passed during construction. Can be changed, though there isn't much reason to do so.
 * `headers` - The HTTP headers for the HTTP request. This can be changed if you really know what you're doing.
-* `wiki` - The value of the `wiki` parameter passed during construction. This cannot be changed and it may be made private in a future release.
+* `site` - The value of the `site` parameter passed during construction. This cannot be changed and it may be made private in a future release.
 * `response` - Contains a [requests.models.Response object](http://docs.python-requests.org/en/latest/user/advanced/#request-and-response-objects) with headers and other information after `query` is called. Set to None before the request is made.
 * `authman` - None, or a [requests.auth.HTTPDigestAuth](http://docs.python-requests.org/en/latest/user/authentication/#digest-authentication) if using HTTP Auth
 
