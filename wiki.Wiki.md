@@ -1,4 +1,4 @@
-The Wiki object is used to handle logins, store session data, and store data specific to the MediaWiki wiki being used. Wiki objects are hashable and can be compared. The hash value used is the apibase member variable and 2 wikis are considered equal if they have the same apibase.
+The Wiki object is used to handle logins, store session data, and store data specific to the MediaWiki wiki being used. Wiki objects are hashable and can be compared. 2 wikis are considered equal if they have the same apibase.
 
 ## Constructor
 Wiki has 3 constructor parameters
