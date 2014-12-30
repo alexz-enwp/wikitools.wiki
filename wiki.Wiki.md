@@ -47,11 +47,11 @@ On wikis with the AssertEdit extension, sets the "assert" value to be sent with 
 * 'bot' - Verify an account with the bot flag
 
 ### getToken
-`getToken(type)`
+`getToken(tokentype)`
 
-Get a token for editing or other actions. Possible values and behavior depend on which version of MediaWiki is installed and extensions that may add their own tokens. 
+Get a token for editing or other actions. Possible values for `tokentype` and behavior depend on which version of MediaWiki is installed and extensions that may add their own tokens. 
 
-On wikis older than version 1.24, only "edit" tokens can be retrieved. These also work for other actions. Accepted aliases are: 'delete', 'protect', 'move', 'block', 'unblock', 'email', 'csrf'
+On wikis older than version 1.24, only "edit" tokens can be retrieved. These also work for most other actions. Accepted aliases are: 'delete', 'protect', 'move', 'block', 'unblock', 'email', 'csrf'
 
 On wikis with 1.24+, any type available via action=query&meta=tokens can be retrieved, including 'csrf' (used for most actions), 'patrol', 'rollback', 'userrights', and 'watch'. 
 
