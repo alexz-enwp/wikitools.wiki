@@ -63,14 +63,14 @@ On wikis with 1.24+, any type available via action=query&meta=tokens can be retr
 * `username` - Your wiki username, an empty string if logged out
 * `domain` - The full domain name, including the protocol (e.g. "https://en.wikipedia.org")
 * `auth` - A tuple with the httpuser and httppass values, or None if not using HTTP Auth
-* `maxlag` - The number of seconds of DB lag allowed during use. See [setMaxlag](#setMaxlag). Default = 5
+* `maxlag` - The number of seconds of DB lag allowed during use. See [setMaxlag](#setmaxlag). Default = 5
 * `maxwaittime` - If an HTTP error occurs on a non-write query, it will wait 5 seconds before retrying. If it fails repeatedly, it will wait 10 seconds, then 15, and so on up to maxwaittime, at which point it will raise an Exception. Also, if lag > maxlag, it will wait either the number of seconds lagged or maxwaittime, whichever is lesser, before trying again. Default = 120.
-* `useragent` - The User-Agent header. See [setUserAgent](#setUserAgent) for information and defaults.
+* `useragent` - The User-Agent header. See [setUserAgent](#setuseragent) for information and defaults.
 * `limit` - The maximum number of results that can be retrieved in a query. Default is 500, increased to 5000 during login() if the user has the apihighlimits right (usually assigned to sysops and bots)
 * `siteinfo` - A dict with information retrieved from action=query&meta=siteinfo, such as the MediaWiki version, language, and timezone. Set during setSiteInfo()
 * `namespaces` - A dict with namespace information with namespace numbers as keys. Includes the namespace name in the site language, canonical name (if available), title capitalization, and whether subpages are allowed. Set during setSiteInfo()
 * `NSaliases` - A dict mapping namespace aliases to their corresponding namespace numbers. Set during setSiteInfo()
-* `assertval` - See [setAssert](#setAssert). Default = None
+* `assertval` - See [setAssert](#setassert). Default = None
 * `newtoken` - True or False, whether to use the new token retrieval method introduced in MW 1.24. Set during setSiteInfo()
 
 
