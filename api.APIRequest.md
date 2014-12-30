@@ -50,7 +50,7 @@ for result in request.queryGen():
 * `__getRaw` - Gets the raw JSON text from the server, handles HTTP errors
 * `__parseJSON` - Transforms the JSON object into a Python object, handles maxlag errors.
 
-## Member variables
+## Instance variables
 ### Public
 * `sleep` - Controls how long to sleep before trying a request again after an HTTP error. Automatically incremented by __getRaw. This should not be changed and it may be made private in a future release.
 * `data` - A shallow copy of (not a reference to) the `data` parameter passed during construction. This can be read and changed using `changeParam`.
