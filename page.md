@@ -1,4 +1,4 @@
-page.py is a module that contains classes and functions for working with pages on wikis. Page objects are hashable. They're considered to be equal if the wiki objects are equal and they have the same title, or if the title isn't set, the same pageid. 
+page.py is a module that contains classes and functions for working with pages on wikis. 
 
 ## Objects
 wiki.py defines 1 object
