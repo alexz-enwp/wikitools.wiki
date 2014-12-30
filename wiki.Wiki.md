@@ -56,7 +56,7 @@ On wikis older than version 1.24, only "edit" tokens can be retrieved. These als
 On wikis with 1.24+, any type available via action=query&meta=tokens can be retrieved, including 'csrf' (used for most actions), 'patrol', 'rollback', 'userrights', and 'watch'. 
 
 
-## Member variables
+## Instance variables
 ### Public
 * `apibase` - The URL passed to the constructor
 * `session` - A [requests.Session](http://docs.python-requests.org/en/latest/api/#requests.Session) object
