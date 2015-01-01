@@ -4,7 +4,8 @@ The APIRequest object is used to handle communication with the wiki. All functio
 APIRequest has 3 constructor parameters, 2 of which are required:
 * `site` - A Wiki object corresponding to the site to communicate with **(required)**
 * `data` - A Python dictionary of key:value options for the API query **(required)**
-* `write` - Specifies whether the request is making a change on the wiki or not, HTTP error handling is different for write queries. For errors on non-write queries, wikitools will print the error info, wait, then try again (the number of retries is set by Wiki.maxwaittime). For write queries, to avoid potentially writing the same data multiple times, it will not retry and will raise the exception (probably a http.client.HTTPException) The default value is `False`.
+* `write` - Specifies whether the request is making a change on the wiki or not, HTTP error handling is different for write queries. For errors on non-write queries, wikitools will print the error info, wait, then try again (the number of retries is set by Wiki.maxwaittime). For write queries, to avoid potentially writing the same data multiple times, it will not retry and will raise the exception. The default value is `False`.
+* `file` - A file object to upload with the request. Default: None
 
 ## Methods
 
