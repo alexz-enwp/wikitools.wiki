@@ -4,7 +4,7 @@ page.py is a module that contains classes and functions for working with pages o
 page.py defines 1 object
 
 ### Page
-A Page object represents a page on the wiki. It contains information on the title and namespace and can be used to retrieve information about it such as the page content and categoroes. See [[page.Page]] for complete documentation and examples.
+A Page object represents a page on the wiki. It contains information on the title and namespace and can be used to retrieve information about it such as the page content and categories. See [[page.Page]] for complete documentation and examples.
 
 ## Exceptions
 page.py defines 5 exceptions
