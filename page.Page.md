@@ -17,7 +17,7 @@ Certain parameters used in combination with others can cause unexpected behavior
 * Either `title` or `pageid` must be set.
 * Do not set both the `pageid` and the `title`, unless you are absolutely sure both are correct. if `check` is True and they don't correspond to the same page, the pageid value will override the title. If `check` is False, the behavior may be unexpected.
 * Only 1 method should be used for setting the section. `sectionnumber` will override `section`, which will override an anchor in the `title`.
-* `followRedir` will do nothing if `check` is False.
+* Even if `check` is False, `followRedir` still sets an instance variable that will be checked if setPageInfo() is ever called on the object.
 * Even if `check` is False, section name validation (which does an API query) will still be done
 
 ####Notes on sections

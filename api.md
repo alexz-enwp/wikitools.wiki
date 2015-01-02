@@ -34,5 +34,5 @@ APIError (not including subclasses) is currently raised in the following situati
 #### APIDisabled
 APIDisabled is raised in only one situation, when a request is made to a site that has disabled the MediaWiki API.
 
-## Functions
+## Static functions
 api.py also contains a `resultCombine()` function. This is used by the now-deprecated old method for "continued" queries and will likely be removed in the future.

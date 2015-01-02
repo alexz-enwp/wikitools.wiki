@@ -43,5 +43,5 @@ WikiError is the base class for most of the exceptions in wikitools, except for 
 #### UserBlocked
 UserBlocked is a subclass of WikiError, raised if trying to do a write query (edit, move, etc) and your user account or IP address is blocked.
 
-## Global variables
+## Static variables
 `wiki.VERSION` - wiki.py contains a global variable for the wikitools version string. 
