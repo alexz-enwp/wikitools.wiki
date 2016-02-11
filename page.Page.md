@@ -182,7 +182,7 @@ Get the wikitext of a page, modify it, and edit it
 ```python
 from wikitools import wiki, page
 site = wiki.Wiki("https://en.wikipedia.org/w/api.php")
-p = page.page(site, "Wikipedia:Sandbox")
+p = page.Page(site, "Wikipedia:Sandbox")
 pagetext = p.getWikiText()
 pagetext += '\nTesting'
 p.edit(text=pagetext, summary='Test', minor=True)
