@@ -84,7 +84,7 @@ from wikitools import wiki, wikifile
 site = wiki.Wiki("https://www.mediawiki.org/w/api.php")
 f = wikifile.File(site, "File:Test123.jpg")
 if not f.exists:
-    res = f.upload(fileobj = open('path/to/file.jpg', 'rb'), comment='Testing', text='This is a test upload')
+    res = f.upload(fileobj = open('path/to/file.jpg', 'rb'), comment='This is a test upload')
     if res['upload']['result'] == 'Warning':
         # Handle warning
     elif res['upload']['result'] == 'Success':
