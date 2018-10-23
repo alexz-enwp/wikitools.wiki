@@ -52,9 +52,9 @@ Has the same options as getUsage, except it works as a generator function, retri
 Downloads a copy of the file. You can specify `width` OR `height` to get a scaled version. `location` should include the path and/or filename to save to, if desired. Environment variables and ~ will be expanded. If a path isn't specified, it will use the current working directory. If a filename isn't specified, it will use the page title (excluding the "File:" prefix). Returns the location saved to (as a string).
 
 ### upload
-`upload(fileobj=None, comment='', text='', url=None, ignorewarnings=False, watch=False, watchlist='preferences')`
+`upload(fileobj=None, comment='', url=None, ignorewarnings=False, watch=False)`
 
-Uploads a file. You must pass either a `fileobj` (file object, open for reading) or a `url` (if the wiki supports uploading from other sites). `comment` is used as the upload log comment. `text` will be the file description page text for new files. If `text` is not specified, `comment` will be used. Set `ignorewarnings` to true to override warnings about duplicate files, etc.  The `watch` paramter is deprecated in MediaWiki and is used mostly for compatibility with older versions. Use the `watchlist` parameter instead to set watchlist settings. The options are "preferences" (default, use the setting in your user preferences), "watch", "unwatch", or "nochange".
+Uploads a file. You must pass either a `fileobj` (file object, open for reading) or a `url` (if the wiki supports uploading from other sites). `comment` is used as the upload log comment and will be the file description page text for new files. Set `ignorewarnings` to true to override warnings about duplicate files, etc.  The `watch` parameter is deprecated in MediaWiki with version 1.17 and is used mostly for compatibility with older versions.
 
 It will return the object from the API which will contain the image info if the upload succeeded, otherwise it will contain any warnings.
 
